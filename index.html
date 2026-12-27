@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PRATİK ile ücretsiz hesaplama yap, ders notlarını hesapla, araç maliyetlerini öğren ve PDF dosyalarını kolayca düzenle.">
+<meta name="theme-color" content="#0b1020">
+<title>PRATİK - Ücretsiz Online Hesaplama ve PDF Araçları</title>
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="wrap">
+<header><a class="logo" href="#" aria-label="PRATİK ana sayfa"><img src="pratik-logo.png" alt="PRATİK logo"></a><nav><a href="#kategoriler">Kategoriler</a><a href="#araclar">Ücretsiz araçlar</a><a href="#hakkinda">Hakkında</a></nav></header>
+<main>
+<div class="hero">
+<div class="eyebrow">Günlük hayatı kolaylaştırır</div>
+<h1>İşini kolaylaştıran<br>araçlar, tek yerde.</h1>
+<p>Hesaplamalar, öğrenci araçları ve günlük ihtiyaçlar için sade, hızlı ve ücretsiz çözümler.</p>
+<div class="search"><input id="search" type="search" placeholder="Bir araç ara... ör. indirim hesaplama" oninput="updateTools()"><button onclick="searchTools()">Ara</button></div>
+</div>
+<section id="kategoriler">
+<div class="section-head"><h2>Kategoriler</h2><p>İhtiyacına uygun alanı seç.</p></div>
+<div class="grid" id="categories">
+<a class="card" href="#araclar"><div class="symbol">％</div><h3>Hesaplama</h3><p>Yüzde, indirim ve KDV hesapları.</p></a>
+<a class="card" href="#araclar"><div class="symbol">🎓</div><h3>Öğrenci</h3><p>Not ortalaması ve okul araçları.</p></a>
+<a class="card" href="#araclar"><div class="symbol">🚗</div><h3>Otomobil</h3><p>Yakıt ve yol maliyeti hesapları.</p></a>
+<a class="card" href="#araclar"><div class="symbol">💻</div><h3>Teknoloji</h3><p>Dijital işler için pratik yardımcılar.</p></a>
+<a class="card" href="#araclar"><div class="symbol">📄</div><h3>Dosya araçları</h3><p>Dosya ve belge işlemleri için araçlar.</p></a>
+<a class="card" href="#araclar"><div class="symbol">＋</div><h3>Daha fazlası</h3><p>Yeni araçlar zamanla eklenecek.</p></a>
+</div>
+</section>
+<section id="araclar">
+    <div class="categories">
+  <button class="active" onclick="filterCategory('all')">Tümü</button>
+  <button onclick="filterCategory('ogrenci')">Öğrenci</button>
+  <button onclick="filterCategory('finans')">Finans</button>
+  <button onclick="filterCategory('otomobil')">Otomobil</button>
+  <button onclick="filterCategory('pdf')">PDF Araçları</button>
+</div>
+
+<div class="section-head">
+  <h2>Hemen dene</h2>
+  <p>İlk sürümde çalışan ücretsiz araçlar.</p>
+</div>
+
+<div class="tools">
+
+  <div class="tool" data-search="indirim yüzde fiyat hesaplama" data-category="finans">
+    <h3>İndirim hesaplama</h3>
+    <p>İndirimli fiyatı anında bul.</p>
+    <div class="fields">
+      <input id="price" type="number" min="0" placeholder="Ürün fiyatı (₺)">
+      <input id="discount" type="number" min="0" max="100" placeholder="İndirim (%)">
+      <button onclick="discountCalc()">Hesapla</button>
+      <button onclick="clearDiscount()">Temizle</button>
+    </div>
+    <div class="result" id="discountResult"></div>
+  </div>
+
+  <div class="tool" data-search="kdv vergi hesaplama" data-category="finans">
+    <h3>KDV hesaplama</h3>
+    <p>Fiyata KDV ekle veya KDV tutarını bul.</p>
+    <div class="fields">
+      <input id="base" type="number" min="0" placeholder="KDV hariç tutar (₺)">
+      <input id="vat" type="number" min="0" max="100" value="20" placeholder="KDV (%)">
+      <button onclick="vatCalc()">Hesapla</button>
+      <button onclick="clearVat()">Temizle</button>
+    </div>
+    <div class="result" id="vatResult"></div>
+  </div>
+
+  <div class="tool" data-search="yüzde hesaplama oran" data-category="finans">
+    <h3>Yüzde hesaplama</h3>
+    <p>Bir sayının belirli yüzdesini hesapla.</p>
+    <div class="fields">
+      <input id="number" type="number" placeholder="Sayı">
+      <input id="percent" type="number" placeholder="Yüzde (%)">
+      <button onclick="percentCalc()">Hesapla</button>
+      <button onclick="clearPercent()">Temizle</button>
+    </div>
+    <div class="result" id="percentResult"></div>
+  </div>
+
+  <div class="tool" data-search="yakıt benzin araç yol maliyeti" data-category="otomobil">
+    <h3>Yakıt maliyeti</h3>
+    <p>Mesafe ve ortalama tüketime göre yaklaşık maliyet.</p>
+    <div class="fields">
+      <input id="distance" type="number" min="0" placeholder="Mesafe (km)">
+      <input id="consumption" type="number" min="0" placeholder="Tüketim (L/100 km)">
+      <input id="fuelPrice" type="number" min="0" placeholder="Yakıt (₺/L)">
+      <button onclick="fuelCalc()">Hesapla</button>
+      <button onclick="clearFuel()">Temizle</button>
+    </div>
+    <div class="result" id="fuelResult"></div>
+  </div>
+
+ <div class="tool" data-search="araç gerçek maliyet hesaplama araba yakıt bakım sigorta vergi otopark yıllık aylık masraf" data-category="otomobil">
+   <h3>Araç Gerçek Maliyet Hesaplayıcı</h3>
+   <p>Aracının aylık ve yıllık toplam masrafını hesapla.</p>
+
+   <div class="fields">
+     <input id="carMonthlyKm" type="number" min="0" placeholder="Aylık mesafe (km)">
+     <input id="carConsumption" type="number" min="0" placeholder="Yakıt tüketimi (L/100 km)">
+     <input id="carFuelPrice" type="number" min="0" step="0.01" placeholder="Yakıt fiyatı (₺/L)">
+
+     <input id="carMaintenance" type="number" min="0" placeholder="Yıllık bakım masrafı (₺)">
+     <input id="carInsurance" type="number" min="0" placeholder="Yıllık sigorta (₺)">
+     <input id="carTax" type="number" min="0" placeholder="Yıllık araç vergisi (₺)">
+     <input id="carOther" type="number" min="0" placeholder="Aylık diğer giderler (₺)">
+
+     <button onclick="carCostCalc()">Maliyeti Hesapla</button>
+     <button onclick="clearCarCost()">Temizle</button>
+   </div>
+
+  <div class="result" id="carCostResult"></div>
+</div>
+
+<div class="tool" data-search="metin karşılaştırıcı yazı fark bul kelime karşılaştırma" data-category="ogrenci">
+  <h3>Metin Karşılaştırıcı</h3>
+  <p>İki metni karşılaştır ve aralarındaki farklılıkları bul.</p>
+
+  <div class="fields">
+    <textarea id="textOne" placeholder="Birinci metni buraya yaz..." rows="6"></textarea>
+    <textarea id="textTwo" placeholder="İkinci metni buraya yaz..." rows="6"></textarea>
+
+    <button onclick="compareTexts()">Metinleri Karşılaştır</button>
+    <button onclick="clearTexts()">Temizle</button>
+  </div>
+
+  <div class="result" id="textCompareResult"></div>
+</div>
+
+<div class="tool" data-search="fotoğraf sıkıştırıcı resim boyutu küçültme jpg png webp görsel" data-category="ogrenci">
+  <h3>Fotoğraf Sıkıştırıcı</h3>
+  <p>Fotoğraflarının dosya boyutunu küçült ve indir.</p>
+
+  <div class="fields">
+    <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp">
+
+    <label for="imageQuality">Sıkıştırma kalitesi</label>
+    <select id="imageQuality">
+      <option value="0.9">Yüksek kalite</option>
+      <option value="0.7" selected>Orta kalite</option>
+      <option value="0.5">Daha küçük boyut</option>
+    </select>
+
+    <button onclick="compressImage()">Fotoğrafı Sıkıştır</button>
+    <button onclick="clearImage()">Temizle</button>
+  </div>
+
+  <div class="result" id="imageResult"></div>
+</div>
+
+<div class="tool" data-search="pdf birleştirici pdf birleştirme dosya birleştir sayfa belge" data-category="pdf">
+  <h3>PDF Birleştirici</h3>
+  <p>Birden fazla PDF dosyasını tek bir dosyada birleştir.</p>
+
+  <div class="fields">
+    <input type="file" id="pdfInput" accept=".pdf,application/pdf" multiple>
+
+    <button onclick="mergePDFs()">PDF'leri Birleştir</button>
+    <button onclick="clearPDFs()">Temizle</button>
+  </div>
+
+  <div class="result" id="pdfResult"></div>
+</div>
+
+ <div class="tool" data-search="pdf sayfa ayırma bölme sayfa seçme pdf parçalama" data-category="pdf">
+   <h3>PDF Sayfa Ayırma</h3>
+   <p>PDF içinden istediğin sayfaları ayrı bir dosya olarak çıkar.</p>
+
+   <div class="fields">
+     <input type="file" id="splitPdfInput" accept=".pdf,application/pdf">
+     <input type="text" id="splitPdfPages" placeholder="Sayfalar (Örn: 1,3,5-7)">
+
+     <button onclick="splitPDF()">Sayfaları Ayır</button>
+     <button onclick="clearSplitPDF()">Temizle</button>
+   </div>
+
+  <div class="result" id="splitPdfResult"></div>
+</div>
+
+ <div class="tool" data-search="jpg jpeg fotoğraf resim görsel pdf dönüştürme" data-category="pdf">
+   <h3>JPG → PDF</h3>
+   <p>Birden fazla fotoğrafı tek bir PDF dosyasına dönüştür.</p>
+
+   <div class="fields">
+     <input type="file" id="imagesToPdfInput" accept="image/jpeg,image/png" multiple>
+
+     <button onclick="imagesToPDF()">PDF Oluştur</button>
+     <button onclick="clearImagesToPDF()">Temizle</button>
+   </div>
+
+  <div class="result" id="imagesToPdfResult"></div>
+</div>
+
+ <div class="tool" data-search="pdf jpg jpeg görsel resim fotoğraf dönüştürme" data-category="pdf">
+   <h3>PDF → JPG</h3>
+   <p>PDF sayfalarını JPG görsellerine dönüştür.</p>
+
+   <div class="fields">
+     <input type="file" id="pdfToJpgInput" accept=".pdf,application/pdf">
+
+     <button onclick="pdfToJPG()">Görsellere Dönüştür</button>
+     <button onclick="clearPdfToJPG()">Temizle</button>
+    </div>
+
+  <div class="result" id="pdfToJpgResult"></div>
+</div>
+
+
+
+ <div class="tool" data-search="birim fiyat ürün karşılaştırma kilogram litre gram ekonomik alışveriş" data-category="finans">
+   <h3>Birim Fiyat Karşılaştırma</h3>
+   <p>İki ürünün hangisinin daha ekonomik olduğunu bul.</p>
+
+   <div class="fields">
+     <input id="product1Price" type="number" min="0" placeholder="1. ürün fiyatı (₺)">
+     <input id="product1Amount" type="number" min="0" placeholder="1. ürün miktarı">
+     <select id="product1Unit">
+       <option value="g">Gram</option>
+       <option value="kg">Kilogram</option>
+       <option value="ml">Mililitre</option>
+       <option value="l">Litre</option>
+       <option value="adet">Adet</option>
+       </select>
+
+     <input id="product2Price" type="number" min="0" placeholder="2. ürün fiyatı (₺)">
+     <input id="product2Amount" type="number" min="0" placeholder="2. ürün miktarı">
+      <select id="product2Unit">
+       <option value="g">Gram</option>
+       <option value="kg">Kilogram</option>
+       <option value="ml">Mililitre</option>
+       <option value="l">Litre</option>
+       <option value="adet">Adet</option>
+      </select>
+
+     <button onclick="compareProducts()">Karşılaştır</button>
+     <button onclick="clearProducts()">Temizle</button>
+    </div>
+
+  <div class="result" id="productResult"></div>
+ </div>
+
+<div class="tool" data-search="elektrik faturası tüketim maliyet hesaplama cihaz watt kilowatt saat" data-category="finans">
+  <h3>Elektrik Tüketimi Hesaplama</h3>
+  <p>Cihazların aylık tahmini elektrik maliyetini hesapla.</p>
+
+  <div class="fields">
+    <input id="devicePower" type="number" min="0" placeholder="Cihaz gücü (Watt)">
+    <input id="dailyHours" type="number" min="0" max="24" step="0.5" placeholder="Günlük kullanım (saat)">
+    <input id="monthlyDays" type="number" min="0" max="31" placeholder="Aylık kullanım günü">
+    <input id="electricityPrice" type="number" min="0" step="0.01" placeholder="Elektrik birim fiyatı (₺/kWh)">
+    <button onclick="electricityCalc()">Hesapla</button>
+    <button onclick="clearElectricity()">Temizle</button>
+  </div>
+
+  <div class="result" id="electricityResult"></div>
+</div>
+
+<div class="tool" data-search="kredi taksit hesaplama faiz oranı vade geri ödeme kredi maliyeti" data-category="finans">
+  <h3>Kredi Taksit Hesaplama</h3>
+  <p>Kredi tutarına ve faiz oranına göre taksitleri hesapla.</p>
+
+  <div class="fields">
+    <input id="loanAmount" type="number" min="0" placeholder="Kredi tutarı (₺)">
+    <input id="loanInterest" type="number" min="0" step="0.01" placeholder="Aylık faiz (%)">
+    <input id="loanMonths" type="number" min="1" placeholder="Vade (ay)">
+
+    <button onclick="loanCalc()">Hesapla</button>
+    <button onclick="clearLoan()">Temizle</button>
+  </div>
+
+  <div class="result" id="loanResult"></div>
+</div>
+
+</div>
+
+</section>
+
+<section id="ogrenci">
+  <div class="section-head">
+    <h2>Öğrenci Araçları</h2>
+    <p>Notlarını hesapla, hedefini belirle.</p>
+  </div>
+
+  <div class="tools">
+
+    <div class="tool" data-category="ogrenci">
+      <h3>Vize - Final Hesaplama</h3>
+      <p>Vize ve final notuna göre dönem notunu hesapla.</p>
+      <div class="fields">
+        <input id="vize" type="number" min="0" max="100" placeholder="Vize notu">
+        <input id="final" type="number" min="0" max="100" placeholder="Final notu">
+        <button onclick="examCalc()">Hesapla</button>
+        <button onclick="clearExam()">Temizle</button>
+      </div>
+      <div class="result" id="examResult"></div>
+    </div>
+
+    <div class="tool" data-category="ogrenci">
+      <h3>Geçmek İçin Gereken Final</h3>
+      <p>Geçme notuna ulaşmak için finalden kaç alman gerektiğini bul.</p>
+      <div class="fields">
+        <input id="midterm" type="number" min="0" max="100" placeholder="Vize notu">
+        <input id="passGrade" type="number" min="0" max="100" placeholder="Geçme notu">
+        <button onclick="neededFinalCalc()">Hesapla</button>
+        <button onclick="clearNeededFinal()">Temizle</button>
+      </div>
+      <div class="result" id="neededFinalResult"></div>
+    </div>
+
+    <div class="tool" data-category="ogrenci">
+      <h3>Ders Notu Ortalaması</h3>
+      <p>Birden fazla dersin not ortalamasını hesapla.</p>
+      <div class="fields">
+        <input id="grade1" type="number" min="0" max="100" placeholder="1. ders notu">
+        <input id="grade2" type="number" min="0" max="100" placeholder="2. ders notu">
+        <input id="grade3" type="number" min="0" max="100" placeholder="3. ders notu">
+        <button onclick="averageCalc()">Hesapla</button>
+        <button onclick="clearAverage()">Temizle</button>
+      </div>
+      <div class="result" id="averageResult"></div>
+    </div>
+
+ <div class="tool" data-search="otomatik ders programı haftalık takvim ders saatleri çakışma planlayıcı" data-category="ogrenci">
+   <h3>Otomatik Ders Programı</h3>
+   <p>Derslerini ekle, haftalık programını oluştur.</p>
+
+   <div class="fields">
+     <input id="courseName" type="text" placeholder="Ders adı">
+
+     <select id="courseDay">
+      <option value="Pazartesi">Pazartesi</option>
+      <option value="Salı">Salı</option>
+      <option value="Çarşamba">Çarşamba</option>
+      <option value="Perşembe">Perşembe</option>
+      <option value="Cuma">Cuma</option>
+      <option value="Cumartesi">Cumartesi</option>
+      <option value="Pazar">Pazar</option>
+    </select>
+
+    <input id="courseStart" type="time">
+    <input id="courseEnd" type="time">
+
+    <button onclick="addCourse()">Ders Ekle</button>
+    <button onclick="clearSchedule()">Programı Temizle</button>
+  </div>
+
+  <div class="result" id="scheduleResult"></div>
+</div>
+
+
+  </div>
+</section>
+</main>
+
+<footer id="hakkinda">
+  © 2026 PRATİK · Ücretsiz yardımcı araçlar.
+</footer>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+  pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+</script>
+<script src="script.js"></script>
+</body>
+</html>
+   
