@@ -132,3 +132,14 @@ nav a:hover{
   color:#07101f;
   border-color:var(--accent);
 }
+
+footer a {
+  color: #72a7ff;
+  text-decoration: underline;
+  font-weight: 600;
+  margin-left: 8px;
+}
+
+footer a:hover {
+  color: #ffffff;
+}
